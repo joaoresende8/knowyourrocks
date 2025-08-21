@@ -1,0 +1,260 @@
+{% extends "base.html" %}
+
+{% block title %}Mineral Classifier - KnowYourRocks{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header btn-custom-green text-white">
+                <h5 class="mb-0"><i class="fas fa-camera me-2"></i>Upload Mineral Image</h5>
+            </div>
+            <div class="card-body">
+                <form id="uploadForm" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for="mineralImage" class="form-label text-dark">Select Image</label>
+                        <input type="file" class="form-control" id="mineralImage" name="file" 
+                               accept="image/*" required>
+                        <div class="form-text">Supported formats: JPG, PNG, GIF</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <div id="imagePreview" class="text-center" style="display: none;">
+                            <img id="preview" class="img-fluid rounded" style="max-height: 300px;">
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-custom-green" id="classifyBtn">
+                            <i class="fas fa-search me-2"></i>Classify Mineral
+                        </button>
+                    </div>
+                </form>
+                
+                <div class="mt-3">
+                    <div id="loadingSpinner" class="text-center" style="display: none;">
+                        <div class="spinner-border text-success" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                        <p class="mt-2">Analyzing image...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header btn-custom-green text-white">
+                <h5 class="mb-0"><i class="fas fa-chart-bar me-2"></i>Classification Results</h5>
+            </div>
+            <div class="card-body">
+                <div id="resultsArea">
+                    <div class="text-center py-5">
+                        <i class="fas fa-camera fa-3x text-muted mb-3"></i>
+                        <h5 class="text-muted">Upload an Image</h5>
+                        <p class="text-muted">Upload a mineral image to get instant classification</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- How it Works Section -->
+<div class="card shadow-sm mt-4">
+    <div class="card-header btn-custom-green">
+        <h6 class="mb-0"><i class="fas fa-info-circle me-2"></i>How the Classifier Works</h6>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="text-center">
+                    <i class="fas fa-upload fa-2x text-dark mb-2"></i>
+                    <h6>1. Upload Image</h6>
+                    <p class="small text-muted">Upload a clear image of the mineral you want to identify</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="text-center">
+                    <i class="fas fa-cogs fa-2x text-dark mb-2"></i>
+                    <h6>2. Analysis</h6>
+                    <p class="small text-muted">Our system analyzes the image's color patterns and characteristics</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="text-center">
+                    <i class="fas fa-gem fa-2x text-dark mb-2"></i>
+                    <h6>3. Classification</h6>
+                    <p class="small text-muted">Get instant results with confidence levels and explanations</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="alert alert-warning mt-3">
+            <i class="fas fa-exclamation-triangle me-2"></i>
+            <strong>Note:</strong> This is a basic classification system based on color analysis. 
+            For more accurate results, consider consulting with a geologist or using professional identification tools.
+        </div>
+    </div>
+</div>
+
+<!-- Tips Section -->
+<div class="card shadow-sm mt-4">
+    <div class="card-header btn-custom-green">
+        <h6 class="mb-0"><i class="fas fa-lightbulb me-2"></i>Tips for Better Classification</h6>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <ul class="list-unstyled">
+                    <li class="mb-2 text-dark">
+                        <i class="fas fa-check text-dark me-2"></i>
+                        Use good lighting for clear images
+                    </li>
+                    <li class="mb-2 text-dark">
+                        <i class="fas fa-check text-dark me-2"></i>
+                        Include the mineral's natural color
+                    </li>
+                    <li class="mb-2 text-dark">
+                        <i class="fas fa-check text-dark me-2"></i>
+                        Avoid shadows and reflections
+                    </li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <ul class="list-unstyled">
+                    <li class="mb-2 text-dark">
+                        <i class="fas fa-check text-dark me-2"></i>
+                        Focus on the main mineral surface
+                    </li>
+                    <li class="mb-2 text-dark">
+                        <i class="fas fa-check text-dark me-2"></i>
+                        Use high-resolution images
+                    </li>
+                    <li class="mb-2 text-dark">
+                        <i class="fas fa-check text-dark me-2"></i>
+                        Clean the mineral surface if possible
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('uploadForm');
+    const fileInput = document.getElementById('mineralImage');
+    const imagePreview = document.getElementById('imagePreview');
+    const preview = document.getElementById('preview');
+    const loadingSpinner = document.getElementById('loadingSpinner');
+    const classifyBtn = document.getElementById('classifyBtn');
+    const resultsArea = document.getElementById('resultsArea');
+
+    // Preview image when selected
+    fileInput.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                preview.src = e.target.result;
+                imagePreview.style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+
+    // Handle form submission
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const formData = new FormData(form);
+        
+        // Show loading spinner
+        loadingSpinner.style.display = 'block';
+        classifyBtn.disabled = true;
+        
+        fetch('/upload', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            loadingSpinner.style.display = 'none';
+            classifyBtn.disabled = false;
+            
+            if (data.error) {
+                showError(data.error);
+            } else {
+                showResults(data);
+            }
+        })
+        .catch(error => {
+            loadingSpinner.style.display = 'none';
+            classifyBtn.disabled = false;
+            showError('An error occurred during classification.');
+        });
+    });
+
+    function showResults(data) {
+        const result = data.result;
+        const dominantColors = data.dominant_colors;
+        
+        resultsArea.innerHTML = `
+            <div class="text-center mb-4">
+                <i class="fas fa-gem fa-3x text-dark mb-3"></i>
+                <h4 class="text-dark">${result.name}</h4>
+                <span class="badge bg-${getConfidenceColor(result.confidence)}">${result.confidence} Confidence</span>
+            </div>
+            
+            <div class="mb-3">
+                <h6 class="text-dark">Classification Details</h6>
+                <p class="text-dark mb-2"><strong>Identified Mineral:</strong> ${result.name}</p>
+                <p class="text-dark mb-2"><strong>Confidence Level:</strong> ${result.confidence}</p>
+                <p class="text-dark mb-0"><strong>Reasoning:</strong> ${result.reason}</p>
+            </div>
+            
+            <div class="mb-3">
+                <h6 class="text-dark">Dominant Colors Detected</h6>
+                <div class="d-flex flex-wrap gap-2">
+                    ${dominantColors.map(color => `<span class="badge bg-secondary">${color}</span>`).join('')}
+                </div>
+            </div>
+            
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle me-2"></i>
+                <strong>Note:</strong> This classification is based on basic color analysis. 
+                For accurate mineral identification, consider consulting geological resources or professionals.
+            </div>
+            
+            <div class="d-grid">
+                <a href="/search?query=${result.name}" class="btn btn-custom-green">
+                    <i class="fas fa-search me-2"></i>Learn More About ${result.name}
+                </a>
+            </div>
+        `;
+    }
+
+    function showError(message) {
+        resultsArea.innerHTML = `
+            <div class="alert alert-danger">
+                <i class="fas fa-exclamation-triangle me-2"></i>
+                ${message}
+            </div>
+        `;
+    }
+
+    function getConfidenceColor(confidence) {
+        switch(confidence.toLowerCase()) {
+            case 'high': return 'success';
+            case 'medium': return 'warning';
+            case 'low': return 'danger';
+            default: return 'secondary';
+        }
+    }
+});
+</script>
+{% endblock %} 

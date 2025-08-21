@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block title %}Search Minerals - KnowYourRocks{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Search Filters -->
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-header btn-custom-green text-white">
+                <h5 class="mb-0"><i class="fas fa-filter me-2"></i>Search Filters</h5>
+            </div>
+            <div class="card-body">
+                <form method="GET" action="{{ url_for('search') }}">
+                    <div class="mb-3">
+                        <label for="query" class="form-label text-dark">Search Term</label>
+                        <input type="text" class="form-control" id="query" name="query" 
+                               value="{{ query }}" placeholder="Mineral name or description...">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="type" class="form-label text-dark">Rock Type</label>
+                        <select class="form-select" id="type" name="type">
+                            <option value="">All Types</option>
+                            <option value="Igneous" {% if mineral_type == 'Igneous' %}selected{% endif %}>Igneous</option>
+                            <option value="Sedimentary" {% if mineral_type == 'Sedimentary' %}selected{% endif %}>Sedimentary</option>
+                            <option value="Metamorphic" {% if mineral_type == 'Metamorphic' %}selected{% endif %}>Metamorphic</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="color" class="form-label text-dark">Color</label>
+                        <input type="text" class="form-control" id="color" name="color" 
+                               value="{{ color }}" placeholder="e.g., White, Black, Purple...">
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="mb-3">
+                                <label for="hardness_min" class="form-label text-dark">Min Hardness</label>
+                                <input type="number" class="form-control" id="hardness_min" name="hardness_min" 
+                                       value="{{ hardness_min }}" min="1" max="10" step="0.5">
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="mb-3">
+                                <label for="hardness_max" class="form-label text-dark">Max Hardness</label>
+                                <input type="number" class="form-control" id="hardness_max" name="hardness_max" 
+                                       value="{{ hardness_max }}" min="1" max="10" step="0.5">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-custom-green">
+                            <i class="fas fa-search me-2"></i>Search
+                        </button>
+                        <a href="{{ url_for('search') }}" class="btn btn-outline-secondary">
+                            <i class="fas fa-undo me-2"></i>Clear Filters
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Search Results -->
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header btn-custom-green text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-list me-2"></i>Search Results
+                    {% if minerals %}
+                        <span class="badge bg-dark ms-2">{{ minerals|length }} found</span>
+                    {% endif %}
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if minerals %}
+                    <div class="row g-3">
+                        {% for mineral in minerals %}
+                        <div class="col-md-6">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-start">
+                                        <div class="mineral-icon me-3">
+                                            <i class="fas fa-gem fa-2x text-dark"></i>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <h6 class="card-title mb-1">
+                                                <a href="{{ url_for('mineral_detail', mineral_id=mineral['id']) }}" 
+                                                   class="text-dark">{{ mineral['name'] }}</a>
+                                            </h6>
+                                            <p class="card-text small text-muted mb-2">{{ mineral['type'] }}</p>
+                                            <div class="row g-2">
+                                                <div class="col-6">
+                                                    <small class="text-muted">
+                                                        <i class="fas fa-palette me-1"></i>{{ mineral['color'] }}
+                                                    </small>
+                                                </div>
+                                                <div class="col-6">
+                                                    <small class="text-muted">
+                                                        <i class="fas fa-tachometer-alt me-1"></i>Hardness: {{ mineral['hardness'] }}
+                                                    </small>
+                                                </div>
+                                            </div>
+                                            <p class="card-text small mt-2">{{ mineral['description'][:100] }}...</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <small class="text-muted">
+                                            <i class="fas fa-map-marker-alt me-1"></i>{{ mineral['location'] }}
+                                        </small>
+                                        <a href="{{ url_for('mineral_detail', mineral_id=mineral['id']) }}" 
+                                           class="btn btn-sm btn-outline-dark">
+                                            <i class="fas fa-eye me-1"></i>View Details
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    {% if query or mineral_type or color or hardness_min or hardness_max %}
+                        <div class="text-center py-5">
+                            <i class="fas fa-search fa-3x text-muted mb-3"></i>
+                            <h5 class="text-muted">No minerals found</h5>
+                            <p class="text-muted">Try adjusting your search criteria</p>
+                            <a href="{{ url_for('search') }}" class="btn btn-outline-primary">
+                                <i class="fas fa-undo me-2"></i>Clear Filters
+                            </a>
+                        </div>
+                    {% else %}
+                        <div class="text-center py-5">
+                            <i class="fas fa-search fa-3x text-muted mb-3"></i>
+                            <h5 class="text-muted">Search for minerals</h5>
+                            <p class="text-muted">Use the filters on the left to find minerals</p>
+                        </div>
+                    {% endif %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

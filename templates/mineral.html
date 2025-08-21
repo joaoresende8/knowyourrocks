@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block title %}{{ mineral['name'] }} - KnowYourRocks{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Mineral Image and Basic Info -->
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-body text-center">
+                <div class="mineral-image mb-3">
+                    <i class="fas fa-gem fa-5x text-greeen"></i>
+                </div>
+                <h3 class="card-title text-greeen">{{ mineral['name'] }}</h3>
+                <p class="text-greeen">{{ mineral['type'] }}</p>
+                
+                <!-- Quick Stats -->
+                <div class="row g-2 mb-3">
+                    <div class="col-6">
+                        <div class="bg-light p-2 rounded">
+                            <small class="text-greeen d-block">Color</small>
+                            <strong class="text-green">{{ mineral['color'] }}</strong>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="bg-light p-2 rounded">
+                            <small class="text-green d-block">Hardness</small>
+                            <strong class="text-green">{{ mineral['hardness'] }}</strong>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="d-grid gap-2">
+                    <a href="{{ url_for('compare', mineral1=mineral['id']) }}" class="btn btn-outline-dark">
+                        <i class="fas fa-balance-scale me-2"></i>Compare
+                    </a>
+                    <a href="{{ url_for('search') }}" class="btn btn-outline-secondary">
+                        <i class="fas fa-arrow-left me-2"></i>Back to Search
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Detailed Information -->
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header btn-custom-green text-white">
+                <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Mineral Information</h5>
+            </div>
+            <div class="card-body">
+                <!-- Description -->
+                <div class="mb-4">
+                    <h6 class="text-dark">Description</h6>
+                    <p class="text-dark">{{ mineral['description'] }}</p>
+                </div>
+                
+                <!-- Properties Table -->
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6 class="text-dark mb-3">Physical Properties</h6>
+                        <table class="table table-sm">
+                            <tbody>
+                                <tr>
+                                    <td><strong>Type:</strong></td>
+                                    <td>{{ mineral['type'] }}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Color:</strong></td>
+                                    <td>{{ mineral['color'] }}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Hardness:</strong></td>
+                                    <td>{{ mineral['hardness'] }} (Mohs scale)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Luster:</strong></td>
+                                    <td>{{ mineral['luster'] }}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Streak:</strong></td>
+                                    <td>{{ mineral['streak'] }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <h6 class="text-dark mb-3">Chemical Properties</h6>
+                        <table class="table table-sm">
+                            <tbody>
+                                <tr>
+                                    <td><strong>Formula:</strong></td>
+                                    <td>{{ mineral['chemical_formula'] }}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Crystal System:</strong></td>
+                                    <td>{{ mineral['crystal_system'] }}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Location:</strong></td>
+                                    <td>{{ mineral['location'] }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Additional Information -->
+                <div class="mt-4">
+                    <h6 class="text-dark mb-3">Interesting Facts</h6>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <h6 class="card-title text-dark">
+                                        <i class="fas fa-map-marker-alt text-dark me-2"></i>Where to Find
+                                    </h6>
+                                    <p class="card-text small text-dark">{{ mineral['location'] }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <h6 class="card-title text-dark">
+                                        <i class="fas fa-flask text-dark me-2"></i>Chemical Composition
+                                    </h6>
+                                    <p class="card-text small text-dark">{{ mineral['chemical_formula'] }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Related Minerals -->
+        <div class="card shadow-sm mt-4">
+            <div class="card-header btn-custom-green">
+                <h6 class="mb-0"><i class="fas fa-link me-2"></i>Related Minerals</h6>
+            </div>
+            <div class="card-body">
+                <p class="text-muted small">Discover other minerals of the same type or with similar properties.</p>
+                <a href="{{ url_for('search', type=mineral['type']) }}" class="btn btn-sm btn-outline-dark">
+                    <i class="fas fa-search me-2"></i>Find Similar Minerals
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

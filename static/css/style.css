@@ -1,0 +1,349 @@
+* Custom styles for KnowYourRocks */
+
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+
+/* Hero Section */
+.hero-section {
+    background-color: white;
+    color: white;
+    border-radius: 15px;
+    margin-bottom: 2rem;
+}
+
+.hero-section h1 {
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.hero-image-container {
+    height: 180px; 
+    overflow: hidden;
+    margin-bottom: 2rem;
+}
+
+.hero-image-container img {
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+
+/* Card Enhancements */
+.card {
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* Mineral Icons */
+.mineral-icon {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #15682E 0%, #1e7f38 100%);
+    border-radius: 50%;
+    color: white;
+}
+
+/* Progress Bars */
+.progress {
+    height: 25px;
+    border-radius: 15px;
+}
+
+.progress-bar {
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Custom Buttons */
+.btn {
+    border-radius: 25px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* Form Controls */
+.form-control, .form-select {
+    border-radius: 10px;
+    border: 2px solid #e9ecef;
+    transition: border-color 0.3s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #15682E;
+    box-shadow: 0 0 0 0.2rem rgba(21, 104, 46, 0.25);
+}
+
+/* Badge Enhancements */
+.badge {
+    border-radius: 20px;
+    font-weight: 500;
+}
+
+/* Alert Enhancements */
+.alert {
+    border-radius: 10px;
+    border: none;
+}
+
+/* Navigation */
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+.nav-link {
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+    background-color: rgba(255,255,255,0.1);
+    border-radius: 20px;
+}
+
+/* Footer */
+footer {
+    margin-top: auto;
+}
+
+/* Quiz Specific Styles */
+.form-check-input:checked {
+    background-color: #15682E;
+    border-color: #15682E;
+}
+
+.form-check-input:focus {
+    border-color: #15682E;
+    box-shadow: 0 0 0 0.2rem rgba(21, 104, 46, 0.25);
+}
+
+/* Classifier Specific Styles */
+#imagePreview img {
+    border: 3px solid #28a745;
+    border-radius: 10px;
+}
+
+/* Loading Spinner */
+.spinner-border {
+    width: 3rem;
+    height: 3rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 2rem 1rem;
+    }
+    
+    .display-4 {
+        font-size: 2rem;
+    }
+    
+    .btn-lg {
+        padding: 0.5rem 1rem;
+        font-size: 1rem;
+    }
+}
+
+/* Animation Classes */
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #15682E;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #1e7f38;
+}
+
+/* Table Enhancements */
+.table {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table th {
+    background-color: #f8f9fa;
+    border: none;
+    font-weight: 600;
+}
+
+/* Card Header Enhancements */
+.card-header {
+    border-bottom: none;
+    font-weight: 600;
+}
+
+/* Search Results */
+.search-result-card {
+    transition: all 0.3s ease;
+}
+
+.search-result-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+/* Comparison Section */
+.comparison-card {
+    border-left: 4px solid;
+}
+
+.comparison-card.primary {
+    border-left-color: #198754;
+}
+
+.comparison-card.success {
+    border-left-color: #28a745;
+}
+
+/* Quiz Results */
+.score-display {
+    font-size: 3rem;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Utility Classes */
+.text-gradient {
+    color: black;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.text-compare {
+    color: #a3c9a8;
+    background-clip: text;
+}
+
+
+.bg-gradient {
+    background: linear-gradient(135deg, #15682E 0%, #1e7f38 100%);
+}
+
+/* Hover Effects */
+.hover-lift:hover {
+    transform: translateY(-5px);
+    transition: transform 0.3s ease;
+}
+
+/* Focus States */
+.focus-ring:focus {
+    outline: none;
+    box-shadow: 0 0 0 0.2rem rgba(21, 104, 46, 0.25);
+} 
+
+.text-gradient {
+    color: black;
+    background: linear-gradient(90deg, #15682E, #1e7f38);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+
+
+.text-green {
+    color: #83bd7f;
+}
+
+.text-greeen {
+    color: #114D22;
+}
+
+.bg-custom {
+    background-color: #e0d8c3;
+    color: white;
+}
+
+.btn-custom-green {
+    background-color: #114D22;
+    border-color: #114D22;
+    color: white;
+}
+
+.btn-custom-green:hover {
+    background-color: #114D22;
+    border-color: #114D22;
+    color: white;
+}
+
+.bg-rock-card {
+    background-image: url("../images/background-rock.png"); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: white; 
+}
+
+.btn-compare {
+    background-color: #a3c9a8;
+    border-color: #a3c9a8;
+    color: white;
+}
+
+.btn-compare2 {
+    background-color: #6B4226;
+    border-color: #6B4226;
+    color: white;
+}
+
+.rounded-custom {
+    border-radius: 15px;
+    border: 1px solid #ccc;
+    overflow: hidden;
+}
+
+.hero-image-container {
+      height: 150px; /* Altere para o valor que preferir */
+      width: 100%;
+      overflow: hidden; 
+    }
+
+    .hero-image-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover; 
+    }

@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block title %}KnowYourRocks - Home{% endblock %}
+
+{% block image %}
+<div class="hero-image-container">
+    <img src="{{ url_for('static', filename='images/banner.jpg') }}" alt="Banner">
+</div>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-section text-center py-5 mb-5">
+    <div class="container">
+        <h1 class="display-4 fw-bold text-gradient mb-4">
+            <i class="fas fa-gem me-3"></i>KnowYourRocks
+        </h1>
+        <p class="fw-bold text-dark fs-5">Discover the fascinating world of minerals and rocks with our comprehensive database</p>
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                    <a href="{{ url_for('search') }}" class="btn btn-dark btn-lg me-md-2">
+                        <i class="fas fa-search me-2"></i>Explore Minerals
+                    </a>
+                    <a href="{{ url_for('classifier') }}" class="btn btn-dark btn-lg">
+                        <i class="fas fa-camera me-2"></i>Classify Minerals
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="row g-4 mb-5">
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100 shadow-sm rounded-custom">
+            <div class="card-body text-center">
+                <i class="fas fa-search fa-3x text-dark mb-3"></i>
+                <h5 class="card-title text-dark">Search & Discover</h5>
+                <p class="card-text text-dark">Search minerals by name, color, hardness, or type. Find detailed information about each mineral.</p>
+                <a href="{{ url_for('search') }}" class="btn btn-outline-dark">Start Searching</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100 shadow-sm rounded-custom">
+            <div class="card-body text-center">
+                <i class="fas fa-camera fa-3x text-dark mb-3"></i>
+                <h5 class="card-title text-dark">Image Classifier</h5>
+                <p class="card-text text-dark">Upload images of minerals and get instant classification based on visual characteristics.</p>
+                <a href="{{ url_for('classifier') }}" class="btn btn-outline-dark">Try Classifier</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100 shadow-sm rounded-custom">
+            <div class="card-body text-center">
+                <i class="fas fa-balance-scale fa-3x text-dark mb-3"></i>
+                <h5 class="card-title text-dark">Compare Minerals</h5>
+                <p class="card-text text-dark">Side-by-side comparison of different minerals to understand their differences.</p>
+                <a href="{{ url_for('compare') }}" class="btn btn-outline-dark">Compare Now</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100 shadow-sm rounded-custom">
+            <div class="card-body text-center">
+                <i class="fas fa-question-circle fa-3x text-dark mb-3"></i>
+                <h5 class="card-title text-dark">Test Your Knowledge</h5>
+                <p class="card-text text-dark">Take our interactive quiz to test your knowledge about minerals and rocks.</p>
+                <a href="{{ url_for('quiz') }}" class="btn btn-outline-dark">Take Quiz</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- About Section -->
+<div class="row align-items-center mb-5">
+    <div class="col-md-6">
+        <h3 class=" text-dark fw-bold mb-4">About KnowYourRocks</h3>
+        <p class="lead text-dark">This comprehensive mineral database helps you explore and understand the fascinating world of geology.</p>
+        <p class="text-dark">Our platform provides:</p>
+        <ul class="text-dark list-unstyled">
+            <li><i class="fas fa-check text-dark me-2"></i>Detailed mineral information</li>
+            <li><i class="fas fa-check text-dark me-2"></i>Image classification</li>
+            <li><i class="fas fa-check text-dark me-2"></i>Side-by-side comparisons</li>
+            <li><i class="fas fa-check text-dark me-2"></i>Interactive learning quiz</li>
+        </ul>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100 shadow-sm bg-rock-card rounded-custom">
+            <div class="card-body text-center">
+                <i class="fas fa-gem fa-5x text-dark mb-3"></i>
+                <h5 class="card-title fw-bold text-dark">KnowYourRocks</h5>
+                <h5 class="card-title fw-bold text-dark">CS50x Final Project</h5>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Statistics Section -->
+
+<div class="row bg-white rounded-custom">
+    <div class="col-md-4">
+        <div class="text-center">
+            <h2 class="text-dark fw-bold">50+</h2>
+            <p class="text-dark">Minerals & Rocks</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="text-center">
+            <h2 class="text-dark fw-bold">3</h2>
+            <p class="text-dark">Rock Types</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="text-center">
+            <h2 class="text-dark fw-bold">5</h2>
+            <p class="text-dark">Quiz Questions</p>
+        </div>
+    </div>
+</div>
+{% endblock %} 

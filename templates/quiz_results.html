@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+
+{% block title %}Quiz Results - KnowYourRocks{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-header btn-custom-green text-white text-center leading">
+        <h5 class="mb-0"><i class="fas fa-chart-bar me-2"></i>Quiz Results</h5>
+    </div>
+    <div class="card-body">
+        <!-- Score Summary -->
+        <div class="text-center mb-4">
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="card bg-light">
+                        <div class="card-body">
+                            <h2 class="display-4 fw-bold 
+                                {% if percentage >= 80 %}text-success
+                                {% elif percentage >= 60 %}text-warning
+                                {% else %}text-danger{% endif %}">
+                                {{ score }}/{{ total }}
+                            </h2>
+                            <h5 class="text-muted">{{ percentage }}%</h5>
+                            
+                            {% if percentage >= 80 %}
+                                <div class="alert alert-success">
+                                    <i class="fas fa-trophy me-2"></i>
+                                    <strong>Excellent!</strong> You have great knowledge of minerals and rocks!
+                                </div>
+                            {% elif percentage >= 60 %}
+                                <div class="alert alert-warning">
+                                    <i class="fas fa-star me-2"></i>
+                                    <strong>Good job!</strong> You have a solid understanding of minerals.
+                                </div>
+                            {% else %}
+                                <div class="alert alert-info">
+                                    <i class="fas fa-book me-2"></i>
+                                    <strong>Keep learning!</strong> Review the explanations below to improve your knowledge.
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Detailed Results -->
+        <div class="mb-4">
+            <h6 class="text-dark mb-3">Question-by-Question Breakdown</h6>
+            {% for result in results %}
+            <div class="card text-dark mb-3 {% if result.correct %}border-success{% else %}border-danger{% endif %}">
+                <div class="card-header {% if result.correct %}bg-success text-white{% else %}bg-danger text-white{% endif %}">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span>
+                            <i class="fas {% if result.correct %}fa-check{% else %}fa-times{% endif %} me-2"></i>
+                            Question {{ loop.index }}
+                        </span>
+                        <span class="badge bg-light text-dark">
+                            {% if result.correct %}Correct{% else %}Incorrect{% endif %}
+                        </span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <h6 class="card-title">{{ result.question }}</h6>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p class="mb-1">
+                                <strong>Your Answer:</strong>
+                                <span class="{% if result.correct %}text-success{% else %}text-danger{% endif %}">
+                                    {{ result.user_answer }}
+                                </span>
+                            </p>
+                        </div>
+                        <div class="col-md-6">
+                            <p class="mb-1">
+                                <strong>Correct Answer:</strong>
+                                <span class="text-success">{{ result.correct_answer }}</span>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    {% if not result.correct %}
+                    <div class="alert alert-info mt-2">
+                        <i class="fas fa-lightbulb me-2"></i>
+                        <strong>Explanation:</strong> {{ result.explanation }}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <!-- Action Buttons -->
+        <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+            <a href="{{ url_for('quiz') }}" class="btn btn-outline-dark btn-lg">
+                <i class="fas fa-redo me-2"></i>Take Quiz Again
+            </a>
+            <a href="{{ url_for('search') }}" class="btn btn-outline-dark btn-lg">
+                <i class="fas fa-search me-2"></i>Explore Minerals
+            </a>
+            <a href="{{ url_for('index') }}" class="btn btn-outline-dark btn-lg">
+                <i class="fas fa-home me-2"></i>Back to Home
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Performance Insights -->
+<div class="card shadow-sm mt-4">
+    <div class="card-header btn-custom-green">
+        <h6 class="mb-0"><i class="fas fa-chart-line me-2"></i>Performance Insights</h6>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="text-center">
+                    <h4 class="text-primary">{{ score }}</h4>
+                    <p class="text-muted">Correct Answers</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="text-center">
+                    <h4 class="text-danger">{{ total - score }}</h4>
+                    <p class="text-muted">Incorrect Answers</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="text-center">
+                    <h4 class="text-info">{{ "%.1f"|format(percentage) }}%</h4>
+                    <p class="text-muted">Success Rate</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="progress mt-3">
+            <div class="progress-bar bg-success" style="width: {{ percentage }}%">
+                {{ percentage }}%
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Study Recommendations -->
+<div class="card shadow-sm mt-4">
+    <div class="card-header btn-custom-green">
+        <h6 class="mb-0"><i class="fas fa-graduation-cap me-2"></i>Study Recommendations</h6>
+    </div>
+    <div class="card-body">
+        {% if percentage < 80 %}
+        <div class="alert alert-info">
+            <i class="fas fa-info-circle me-2"></i>
+            <strong>Need to improve?</strong> Here are some resources to help you learn more:
+        </div>
+        {% endif %}
+        
+        <div class="row">
+            <div class="col-md-6">
+                <h6 class="text-dark">Learning Resources</h6>
+                <ul class="list-unstyled">
+                    <li class="mb-2">
+                        <i class="fas fa-search text-dark me-2"></i>
+                        <a href="{{ url_for('search') }}" class="text-dark">Browse our mineral database</a>
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-balance-scale text-dark me-2"></i>
+                        <a href="{{ url_for('compare') }}" class="text-dark">Compare mineral properties</a>
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-camera text-dark me-2"></i>
+                        <a href="{{ url_for('classifier') }}" class="text-dark">Practice with the classifier</a>
+                    </li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <h6 class="text-dark">Key Topics to Review</h6>
+                <ul class="list-unstyled">
+                    <li class="mb-2 text-dark">
+                        <i class="fas fa-gem text-dark me-2"></i>
+                        Mineral hardness and properties
+                    </li>
+                    <li class="mb-2 text-dark">
+                        <i class="fas fa-mountain text-dark me-2"></i>
+                        Rock types (Igneous, Sedimentary, Metamorphic)
+                    </li>
+                    <li class="mb-2 text-dark">
+                        <i class="fas fa-flask text-dark me-2"></i>
+                        Chemical formulas and compositions
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 
